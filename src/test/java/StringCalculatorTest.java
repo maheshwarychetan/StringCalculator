@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class StringCalculatorTest {
 
@@ -39,5 +40,14 @@ class StringCalculatorTest {
     void shouldSupportCustomDelimiter() {
         StringCalculator calculator = new StringCalculator();
         assertEquals(3, calculator.add("//;\n1;2"));
+    }
+    @Test
+    void shouldThrowExceptionForNegativeNumbers() {
+        StringCalculator calculator = new StringCalculator();
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> calculator.add("1,-2,-5")
+        );
+        assertEquals("Negatives not allowed: -2, -5", exception.getMessage());
     }
 }
