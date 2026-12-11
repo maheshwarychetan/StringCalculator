@@ -1,0 +1,18 @@
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class StringCalculatorTest {
+
+    @Test
+    void shouldReturnZeroForEmptyString() {
+        // 1. ARRANGE: Jis class ko test karna hai, uska object aur input ready karo
+        StringCalculator calculator = new StringCalculator();
+        String input = "";
+
+        // 2. ACT: Actual method call karo jiska behavior check karna hai
+        int result = calculator.add(input);
+
+        // 3. ASSERT: Verify karo ki output wahi aaya hai jo expected tha
+        assertEquals(0, result);
+    }
+}
