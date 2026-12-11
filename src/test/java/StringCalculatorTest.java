@@ -25,4 +25,9 @@ class StringCalculatorTest {
         StringCalculator calculator = new StringCalculator();
         assertEquals(3, calculator.add("1,2"));
     }
+    @Test
+    void shouldReturnSumOfMultipleCommaSeparatedNumbers() {
+        StringCalculator calculator = new StringCalculator();
+        assertEquals(10, calculator.add("1,2,3,4"));
+    }
 }

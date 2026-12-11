@@ -6,7 +6,11 @@ public class StringCalculator {
         }
         if(numbers.contains(",")){
             String[] parts = numbers.split(",");
-            return Integer.parseInt(parts[0])+Integer.parseInt(parts[1]);
+            int sum = 0 ;
+            for(String part : parts){
+                sum += Integer.parseInt(part);
+            }
+            return sum;
         }
         return Integer.parseInt(numbers);
     }
