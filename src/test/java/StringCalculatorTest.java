@@ -15,4 +15,9 @@ class StringCalculatorTest {
         // 3. ASSERT: Verify karo ki output wahi aaya hai jo expected tha
         assertEquals(0, result);
     }
+    @Test
+    void shouldReturnNumberForSingleNumberInput() {
+        StringCalculator calculator = new StringCalculator();
+        assertEquals(1, calculator.add("1"));
+    }
 }
